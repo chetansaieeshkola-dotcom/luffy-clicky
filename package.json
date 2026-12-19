@@ -1,0 +1,64 @@
+{
+  "name": "luffy-clicky",
+  "productName": "Luffy-clicky",
+  "version": "1.0.0",
+  "description": "Luffy-clicky - a Straw Hat AI buddy for your desktop. It sees your screen when you ask, answers out loud, draws on your screen, and plans tasks with you.",
+  "main": "electron/main.cjs",
+  "author": "Luffy-clicky",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "dev": "vite --host 0.0.0.0 --port 3000",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "start": "electron .",
+    "desktop": "node scripts/desktop.mjs",
+    "dist": "npm run build && electron-builder"
+  },
+  "build": {
+    "appId": "com.luffyclicky.app",
+    "productName": "Luffy-clicky",
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "build/icon.png",
+      "package.json"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.png"
+    },
+    "mac": {
+      "target": "dmg",
+      "icon": "build/icon.png",
+      "category": "public.app-category.productivity"
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "icon": "build/icon.png",
+      "category": "Utility"
+    }
+  },
+  "dependencies": {
+    "@fontsource-variable/nunito": "^5.3.1",
+    "@fontsource/pirata-one": "^5.3.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4"
+  }
+}
